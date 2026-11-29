@@ -38,3 +38,11 @@ def process_text(text):
         except ValueError as e:
             errors.append((line_number, str(e)))    
     return valid_records, errors
+
+def summarize(records):
+    totals = {}
+    for record in records:
+        category = record["category"]
+        amount = record["amount"]
+        totals[category] = totals.get(category, 0) + amount
+    return totals    

@@ -10,5 +10,18 @@ def parse_line(line):
     try:
         parsed_date = date.fromisoformat(date_str)
     except ValueError:
-        raise ValueError(f"Invalid date: {date_str}")    
+        raise ValueError(f"Invalid date: {date_str}")
+    amount_str = clean_parts[2]       
+    try:
+        amount = float(amount_str.replace(",", ""))
+    except ValueError:
+        raise ValueError(f"Invalid amount: {amount_str}") 
+    merchant = clean_parts[1]
+    category = clean_parts[3].lower()
+    return {
+        "date": parsed_date,
+        "merchant": merchant,
+        "amount": amount,
+        "category": category,
+    }   
     

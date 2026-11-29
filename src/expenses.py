@@ -45,4 +45,6 @@ def summarize(records):
         category = record["category"]
         amount = record["amount"]
         totals[category] = totals.get(category, 0) + amount
+    for category in totals:
+        totals[category] = round(totals[category], 2)    
     return totals    

@@ -24,4 +24,17 @@ def parse_line(line):
         "amount": amount,
         "category": category,
     }   
-    
+
+def process_text(text):
+    valid_records = []
+    errors = [] 
+    lines = text.splitlines() 
+    for line_number, line in enumerate(lines, start=1 ):
+        if not line.strip():
+            continue
+        try:
+            record = parse_line(line)
+            valid_records.append(record)
+        except ValueError as e:
+            errors.append((line_number, str(e)))    
+    return valid_records, errors

@@ -48,3 +48,24 @@ def summarize(records):
     for category in totals:
         totals[category] = round(totals[category], 2)    
     return totals    
+
+if __name__ == "__main__":
+    RAW = """
+2026-11-01 | Daraz | 4,500.00 | shopping
+2026-11-01 | Foodpanda | 1250.50 | food
+2026-11-02 | Careem | 800 | transport
+2026-11-02 | Netflix | abc | entertainment
+
+2026-11-03 | Imtiaz Store | 3,200.75 |  Food
+2026-11-03 | Unknown
+2026-11-04 | Careem | 650.25 | Transport
+2026-13-05 | Daraz | 1,000 | shopping
+"""
+    records, errors = process_text(RAW)
+    print(len(records), "valid,", len(errors), "errors")
+    totals = summarize(records)
+    for category, total in sorted(totals.items(), key=lambda item: item[1], reverse=True):
+        print(f"{category}: {total}")
+    print("Errors:")
+    for line_number, message in errors:
+        print(f"line {line_number}: {message}")

@@ -2,3 +2,6 @@ date,merchant,amount,category
 2026-11-01,Daraz,4500.00,shopping
 2026-11-01,Foodpanda,1250.50,food
 2026-11-02,Careem,800,transport
+2026-11-03,Imtiaz Store,abc,food
+2026-11-04,Careem,,transport
+2026-11-05,Daraz,"1,000",shopping

@@ -6,4 +6,5 @@ def load_expenses(path):
     df["amount"] = df["amount"].str.replace(",", "")
     df["amount"] = pd.to_numeric(df["amount"], errors="coerce")
     df["category"] = df["category"].str.strip().str.lower()
+    df = df.drop_duplicates()
     return df

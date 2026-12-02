@@ -9,3 +9,8 @@ def test_load_expenses_amount_numeric():
     df = load_expenses("data/sample_expenses.csv")
     assert str(df["amount"].dtype) == "float64"
     assert df["amount"].isna().sum() == 2
+
+
+def test_load_expenses_category_lowercase():
+    df = load_expenses("data/sample_expenses.csv")
+    assert list(df["category"].unique()) == ["shopping", "food", "transport"]    

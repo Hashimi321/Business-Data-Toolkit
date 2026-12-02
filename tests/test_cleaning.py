@@ -14,3 +14,9 @@ def test_load_expenses_amount_numeric():
 def test_load_expenses_category_lowercase():
     df = load_expenses("data/sample_expenses.csv")
     assert list(df["category"].unique()) == ["shopping", "food", "transport"]    
+
+
+def test_load_expenses_no_duplicates():
+    df = load_expenses("data/sample_expenses.csv")
+    assert df.duplicated().sum() == 0
+    assert len(df) == 7    

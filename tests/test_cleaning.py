@@ -1,4 +1,4 @@
-from src.cleaning import load_expenses, split_bad_amounts, totals_by_category, save_report
+from src.cleaning import load_expenses, split_bad_amounts, totals_by_category, save_report, save_bad_rows
 
 def test_load_expenses_date_type():
     df = load_expenses("data/sample_expenses.csv")
@@ -45,3 +45,13 @@ def test_save_report(tmp_path):
     lines = path.read_text().splitlines()
     assert lines[0] == "category,total"
     assert len(lines) == 4    
+
+
+def test_save_bad_rows(tmp_path):
+    df = load_expenses("data/sample_expenses.csv")
+    good, bad = split_bad_amounts(df)
+    path = tmp_path / "bad_rows.csv"
+    save_bad_rows(bad, path)
+    lines = path.read_text().splitlines()
+    assert lines[0] == "date,merchant,amount,category"
+    assert len(lines) == 3    

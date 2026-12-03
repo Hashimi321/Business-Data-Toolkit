@@ -8,3 +8,8 @@ def load_expenses(path):
     df["category"] = df["category"].str.strip().str.lower()
     df = df.drop_duplicates()
     return df
+
+def split_bad_amounts(df):
+    bad = df[df["amount"].isna()]
+    good = df[df["amount"].notna()]
+    return good, bad

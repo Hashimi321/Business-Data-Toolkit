@@ -13,3 +13,6 @@ def split_bad_amounts(df):
     bad = df[df["amount"].isna()]
     good = df[df["amount"].notna()]
     return good, bad
+
+def totals_by_category(df):
+    return df.groupby("category")["amount"].sum()

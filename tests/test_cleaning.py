@@ -1,4 +1,4 @@
-from src.cleaning import load_expenses
+from src.cleaning import load_expenses, split_bad_amounts
 
 def test_load_expenses_date_type():
     df = load_expenses("data/sample_expenses.csv")
@@ -20,3 +20,11 @@ def test_load_expenses_no_duplicates():
     df = load_expenses("data/sample_expenses.csv")
     assert df.duplicated().sum() == 0
     assert len(df) == 7    
+
+
+def test_split_bad_amounts():
+    df = load_expenses("data/sample_expenses.csv")
+    good, bad = split_bad_amounts(df)
+    assert len(good) == 5
+    assert len(bad) == 2
+    assert len(good) + len(bad) == len(df)    

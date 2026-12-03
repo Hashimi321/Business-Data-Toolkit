@@ -16,3 +16,6 @@ def split_bad_amounts(df):
 
 def totals_by_category(df):
     return df.groupby("category")["amount"].sum()
+
+def save_report(totals, path):
+    totals.to_csv(path, header=["total"])

@@ -19,3 +19,6 @@ def totals_by_category(df):
 
 def save_report(totals, path):
     totals.to_csv(path, header=["total"])
+
+def save_bad_rows(bad, path):
+    bad.to_csv(path, index=False)

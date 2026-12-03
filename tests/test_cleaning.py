@@ -1,4 +1,4 @@
-from src.cleaning import load_expenses, split_bad_amounts
+from src.cleaning import load_expenses, split_bad_amounts, totals_by_category
 
 def test_load_expenses_date_type():
     df = load_expenses("data/sample_expenses.csv")
@@ -28,3 +28,11 @@ def test_split_bad_amounts():
     assert len(good) == 5
     assert len(bad) == 2
     assert len(good) + len(bad) == len(df)    
+
+
+def test_totals_by_category():
+    df = load_expenses("data/sample_expenses.csv")
+    totals = totals_by_category(df)
+    assert totals["food"] == 1750.5
+    assert totals["shopping"] == 5500.0
+    assert totals["transport"] == 800.0    

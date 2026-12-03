@@ -2,3 +2,4 @@
 __pycache__/
 .env
 data/report.csv
+data/bad_rows.csv

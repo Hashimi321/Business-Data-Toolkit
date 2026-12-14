@@ -22,3 +22,11 @@ def save_report(totals, path):
 
 def save_bad_rows(bad, path):
     bad.to_csv(path, index=False)
+
+
+def run_pipeline(input_path, report_path, bad_rows_path):
+    df = load_expenses(input_path)
+    good, bad = split_bad_amounts(df)
+    save_report(totals_by_category(good), report_path)
+    save_bad_rows(bad, bad_rows_path)
+    return len(good), len(bad)    

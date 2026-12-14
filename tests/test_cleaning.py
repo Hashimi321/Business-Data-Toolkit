@@ -1,4 +1,4 @@
-from src.cleaning import load_expenses, split_bad_amounts, totals_by_category, save_report, save_bad_rows
+from src.cleaning import load_expenses, split_bad_amounts, totals_by_category, save_report, save_bad_rows, run_pipeline
 
 def test_load_expenses_date_type():
     df = load_expenses("data/sample_expenses.csv")
@@ -54,4 +54,13 @@ def test_save_bad_rows(tmp_path):
     save_bad_rows(bad, path)
     lines = path.read_text().splitlines()
     assert lines[0] == "date,merchant,amount,category"
-    assert len(lines) == 3    
+    assert len(lines) == 3  
+
+
+def test_run_pipeline(tmp_path):
+    report = tmp_path / "report.csv"
+    bad = tmp_path / "bad_rows.csv"
+    result = run_pipeline("data/sample_expenses.csv", report, bad)
+    assert result == (5, 2)
+    assert report.exists()
+    assert bad.exists()      

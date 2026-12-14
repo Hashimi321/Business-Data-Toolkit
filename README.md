@@ -26,3 +26,9 @@ It writes two files:
 - bad_rows.csv: the rows that had no valid amount, so you can check and fix them.
 
 Rows with a bad amount are never counted in the totals, and they are never hidden.
+
+## Limitations
+
+- The parser exclusively supports CSV inputs containing four required fields: date, merchant, amount, and category.
+- Invalid entries in the amount column, such as "abc", are converted to blank fields, resulting in the loss of the original data when exported to bad_rows.csv.
+- The script uses static filenames for both reading and writing data; custom file selection is not currently supported.

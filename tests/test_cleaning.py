@@ -63,4 +63,12 @@ def test_run_pipeline(tmp_path):
     result = run_pipeline("data/sample_expenses.csv", report, bad)
     assert result == (5, 2)
     assert report.exists()
-    assert bad.exists()      
+    assert bad.exists()     
+
+
+def test_run_pipeline_messy_sample(tmp_path):
+    report = tmp_path / "report.csv"
+    bad = tmp_path / "bad_rows.csv"
+    good_count, bad_count = run_pipeline("data/messy_sample.csv", report, bad)
+    assert good_count + bad_count == 97
+    assert bad_count == 28     

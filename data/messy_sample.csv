@@ -1,0 +1,101 @@
+date,merchant,amount,category
+2026-11-05,Daraz,,food
+2026-11-04,Imtiaz Store,abc,Food
+2026-11-21,Careem,abc,shopping
+2026-11-16,Imtiaz Store,1200,Food
+2026-11-20,Daraz,75.25,entertainment
+2026-11-15,Careem,"2,400",  Transport 
+2026-11-04,Daraz,"2,400",shopping
+2026-11-01,Netflix,980,shopping
+2026-11-13,Careem,980,Food
+2026-11-24,Netflix,1200,transport
+2026-11-25,Imtiaz Store,abc,  Transport 
+2026-11-08,Careem,"2,400",entertainment
+2026-11-08,Imtiaz Store,75.25,food
+2026-11-01,Netflix,abc,entertainment
+2026-11-04,Foodpanda,350.50,shopping
+2026-11-24,Netflix,"2,400",Food
+2026-11-17,Careem,75.25,food
+2026-11-10,Imtiaz Store,,  Transport 
+2026-11-13,Daraz,,Food
+2026-11-08,Imtiaz Store,980,Food
+2026-11-22,Foodpanda,350.50,  Transport 
+2026-11-23,Foodpanda,75.25,shopping
+2026-11-15,Netflix,980,shopping
+2026-11-25,Netflix,350.50,Food
+2026-11-12,Daraz,abc,Food
+2026-11-02,Netflix,"2,400",  Transport 
+2026-11-19,Careem,abc,transport
+2026-11-17,Daraz,350.50,transport
+2026-11-18,Netflix,75.25,transport
+2026-11-13,Foodpanda,,  Transport 
+2026-11-12,Foodpanda,abc,entertainment
+2026-11-18,Daraz,,Food
+2026-11-26,Netflix,75.25,transport
+2026-11-17,Netflix,75.25,transport
+2026-11-14,Imtiaz Store,1200,food
+2026-11-19,Careem,,  Transport 
+2026-11-14,Foodpanda,abc,Food
+2026-11-12,Netflix,1200,  Transport 
+2026-11-20,Netflix,75.25,food
+2026-11-15,Daraz,,transport
+2026-11-21,Netflix,350.50,  Transport 
+2026-11-06,Daraz,75.25,  Transport 
+2026-11-26,Foodpanda,75.25,shopping
+2026-11-27,Daraz,980,shopping
+2026-11-28,Imtiaz Store,1200,shopping
+2026-11-25,Foodpanda,75.25,transport
+2026-11-09,Netflix,1200,transport
+2026-11-12,Daraz,"2,400",transport
+2026-11-06,Netflix,"2,400",transport
+2026-11-22,Foodpanda,"2,400",Food
+2026-11-23,Imtiaz Store,"2,400",Food
+2026-11-04,Foodpanda,1200,Food
+2026-11-11,Careem,abc,food
+2026-11-04,Netflix,"2,400",transport
+2026-11-20,Daraz,abc,transport
+2026-11-01,Careem,abc,shopping
+2026-11-24,Imtiaz Store,350.50,entertainment
+2026-11-17,Imtiaz Store,980,  Transport 
+2026-11-27,Netflix,350.50,Food
+2026-11-08,Daraz,,Food
+2026-11-22,Foodpanda,,entertainment
+2026-11-21,Daraz,abc,entertainment
+2026-11-10,Careem,350.50,shopping
+2026-11-10,Daraz,1200,food
+2026-11-10,Careem,980,Food
+2026-11-19,Careem,"2,400",shopping
+2026-11-18,Daraz,75.25,  Transport 
+2026-11-27,Netflix,350.50,Food
+2026-11-06,Netflix,75.25,  Transport 
+2026-11-02,Careem,abc,food
+2026-11-04,Netflix,350.50,entertainment
+2026-11-14,Careem,,Food
+2026-11-04,Imtiaz Store,980,food
+2026-11-17,Daraz,abc,food
+2026-11-20,Imtiaz Store,75.25,food
+2026-11-01,Careem,350.50,food
+2026-11-26,Careem,,food
+2026-11-14,Foodpanda,350.50,entertainment
+2026-11-04,Imtiaz Store,75.25,  Transport 
+2026-11-12,Netflix,75.25,Food
+2026-11-25,Careem,,shopping
+2026-11-24,Daraz,1200,transport
+2026-11-06,Netflix,350.50,transport
+2026-11-09,Foodpanda,75.25,  Transport 
+2026-11-17,Foodpanda,75.25,food
+2026-11-11,Daraz,"2,400",food
+2026-11-08,Netflix,75.25,entertainment
+2026-11-16,Netflix,350.50,  Transport 
+2026-11-25,Foodpanda,1200,shopping
+2026-11-14,Imtiaz Store,1200,transport
+2026-11-27,Foodpanda,350.50,shopping
+2026-11-20,Imtiaz Store,,shopping
+2026-11-19,Careem,,  Transport 
+2026-11-03,Foodpanda,"2,400",food
+2026-11-19,Daraz,,Food
+2026-11-09,Daraz,1200,food
+2026-11-01,Daraz,,shopping
+2026-11-14,Daraz,1200,transport
+2026-11-08,Netflix,75.25,Food
+2026-11-06,Imtiaz Store,1200,transport

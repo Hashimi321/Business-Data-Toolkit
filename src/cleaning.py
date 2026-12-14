@@ -32,5 +32,5 @@ def run_pipeline(input_path, report_path, bad_rows_path):
     return len(good), len(bad) 
 
 if __name__ == "__main__":
-    good, bad = run_pipeline("data/sample_expenses.csv", "data/report.csv", "data/bad_rows.csv")
+    good, bad = run_pipeline("data/messy_sample.csv", "data/report.csv", "data/bad_rows.csv")
     print(f"{good} good rows, {bad} bad rows")   

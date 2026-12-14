@@ -29,4 +29,8 @@ def run_pipeline(input_path, report_path, bad_rows_path):
     good, bad = split_bad_amounts(df)
     save_report(totals_by_category(good), report_path)
     save_bad_rows(bad, bad_rows_path)
-    return len(good), len(bad)    
+    return len(good), len(bad) 
+
+if __name__ == "__main__":
+    good, bad = run_pipeline("data/sample_expenses.csv", "data/report.csv", "data/bad_rows.csv")
+    print(f"{good} good rows, {bad} bad rows")   

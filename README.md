@@ -9,6 +9,8 @@ To clean the sample file and write the two report files:
 python -m src.cleaning
 ```
 
+![Output of the cleaning pipeline](docs/run_output.png)
+
 To run the original expense parser:
 
 ```

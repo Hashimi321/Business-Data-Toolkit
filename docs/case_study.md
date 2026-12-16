@@ -10,12 +10,12 @@ The tool reads a CSV file of expenses and fixes the mess. It removes commas from
 
 ## The result
 
-I tested it on a file with 100 messy rows. The tool removed 3 repeated rows. Of the 97 rows left, 69 were good and 28 had no valid amount. Every row is accounted for: 100 rows in, 3 repeated, 69 good, 28 in the bad-rows file. The report shows 4 clean categories: food, shopping, transport and entertainment.
+I tested it on a file with 100 messy rows. The tool removed 2 repeated rows. Of the 98 rows left, 69 were good and 29 had no valid amount. Every row is accounted for: 100 rows in, 2 repeated, 69 good, 29 in the bad-rows file. A third repeated row is kept, because its bad amount "abc" is different from the blank amount in its twin. The report shows 4 clean categories: food, shopping, transport and entertainment.
 
 ## What I would improve
 
-At the moment the tool only reads CSV files with four columns, and the file names are fixed in the code. A bad amount like "abc" becomes empty, so the original value is lost. The next version should keep the original value and let the user choose the file.
+At the moment the tool only reads CSV files with four columns, and you must type all three file names every time. A bad amount like "abc" is now kept in an original_amount column of the bad-rows file, so the original value is not lost. The next version could add default file names.
 
 ## How to run it
 
-Run `python -m src.cleaning` to clean the sample file and write the two report files. The code and tests are on GitHub: github.com/Hashimi321/Business-Data-Toolkit
+Run `python -m src.cleaning data/messy_sample.csv data/report.csv data/bad_rows.csv` to clean the sample file and write the two report files. The code and tests are on GitHub: github.com/Hashimi321/Business-Data-Toolkit

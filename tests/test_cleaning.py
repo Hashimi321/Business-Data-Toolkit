@@ -71,4 +71,16 @@ def test_run_pipeline_messy_sample(tmp_path):
     bad = tmp_path / "bad_rows.csv"
     good_count, bad_count = run_pipeline("data/messy_sample.csv", report, bad)
     assert good_count + bad_count == 98
-    assert bad_count == 29     
+    assert bad_count == 29    
+
+
+def test_bad_rows_keep_original_amount(tmp_path):
+    csv_path = tmp_path / "small.csv"
+    csv_path.write_text("date,merchant,amount,category\n2026-11-01,Daraz,abc,food\n2026-11-02,Careem,500,transport\n")
+    df = load_expenses(csv_path)
+    good, bad = split_bad_amounts(df)
+    path = tmp_path / "bad_rows.csv"
+    save_bad_rows(bad, path)
+    lines = path.read_text().splitlines()
+    assert len(lines) == 2
+    assert lines[1] == "2026-11-01,Daraz,,food,abc"     

@@ -53,7 +53,7 @@ def test_save_bad_rows(tmp_path):
     path = tmp_path / "bad_rows.csv"
     save_bad_rows(bad, path)
     lines = path.read_text().splitlines()
-    assert lines[0] == "date,merchant,amount,category"
+    assert lines[0] == "date,merchant,amount,category,original_amount"
     assert len(lines) == 3  
 
 
@@ -70,5 +70,5 @@ def test_run_pipeline_messy_sample(tmp_path):
     report = tmp_path / "report.csv"
     bad = tmp_path / "bad_rows.csv"
     good_count, bad_count = run_pipeline("data/messy_sample.csv", report, bad)
-    assert good_count + bad_count == 97
-    assert bad_count == 28     
+    assert good_count + bad_count == 98
+    assert bad_count == 29     

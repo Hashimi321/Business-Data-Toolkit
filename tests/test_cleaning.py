@@ -1,4 +1,6 @@
 from src.cleaning import load_expenses, split_bad_amounts, totals_by_category, save_report, save_bad_rows, run_pipeline
+import subprocess
+import sys
 
 def test_load_expenses_date_type():
     df = load_expenses("data/sample_expenses.csv")
@@ -83,4 +85,10 @@ def test_bad_rows_keep_original_amount(tmp_path):
     save_bad_rows(bad, path)
     lines = path.read_text().splitlines()
     assert len(lines) == 2
-    assert lines[1] == "2026-11-01,Daraz,,food,abc"     
+    assert lines[1] == "2026-11-01,Daraz,,food,abc"
+
+
+def test_cli_usage_message_when_no_names():
+    result = subprocess.run([sys.executable, "-m", "src.cleaning"], capture_output=True, text=True)
+    assert result.returncode == 1
+    assert "Usage" in result.stdout    

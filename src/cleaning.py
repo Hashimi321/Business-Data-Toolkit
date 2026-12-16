@@ -1,4 +1,5 @@
 import pandas as pd
+import sys
 
 def load_expenses(path):
     df = pd.read_csv(path)
@@ -33,5 +34,11 @@ def run_pipeline(input_path, report_path, bad_rows_path):
     return len(good), len(bad) 
 
 if __name__ == "__main__":
-    good, bad = run_pipeline("data/messy_sample.csv", "data/report.csv", "data/bad_rows.csv")
-    print(f"{good} good rows, {bad} bad rows")   
+        if len(sys.argv) != 4:
+            print("Usage: python -m src.cleaning INPUT.csv REPORT.csv BAD_ROWS.csv")
+            sys.exit(1)
+        input_path = sys.argv[1]
+        report_path = sys.argv[2]
+        bad_rows_path = sys.argv[3]
+        good, bad = run_pipeline(input_path, report_path, bad_rows_path)
+        print(f"{good} good rows, {bad} bad rows")

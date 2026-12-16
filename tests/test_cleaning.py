@@ -91,4 +91,14 @@ def test_bad_rows_keep_original_amount(tmp_path):
 def test_cli_usage_message_when_no_names():
     result = subprocess.run([sys.executable, "-m", "src.cleaning"], capture_output=True, text=True)
     assert result.returncode == 1
-    assert "Usage" in result.stdout    
+    assert "Usage" in result.stdout
+
+def test_cli_creates_output_files(tmp_path):
+    report = tmp_path / "my_report.csv"
+    bad = tmp_path / "my_bad.csv"
+    result = subprocess.run([sys.executable, "-m", "src.cleaning", "data/messy_sample.csv", str(report), str(bad)], capture_output=True, text=True)
+    assert result.returncode == 0
+    assert "69 good rows, 29 bad rows" in result.stdout
+    assert report.exists()
+    assert bad.exists()    
+

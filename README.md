@@ -29,6 +29,10 @@ It writes two files:
 
 Rows with a bad amount are never counted in the totals, and they are never hidden.
 
+## SQL queries
+
+You can import the cleaned rows into a SQLite database and analyze them using saved SQL scripts. See `sql/README.md` for details on the setup commands and the queries themselves.
+
 ## Limitations
 
 - The parser exclusively supports CSV inputs containing four required fields: date, merchant, amount, and category.

@@ -10,7 +10,7 @@ The tool reads a CSV file of expenses and fixes the mess. It removes commas from
 
 ## The result
 
-I tested it on a file with 100 messy rows. The tool removed 2 repeated rows. Of the 98 rows left, 69 were good and 29 had no valid amount. Every row is accounted for: 100 rows in, 2 repeated, 69 good, 29 in the bad-rows file. A third repeated row is kept, because its bad amount "abc" is different from the blank amount in its twin. The report shows 4 clean categories: food, shopping, transport and entertainment.
+I tested it on a file with 100 messy rows. The tool removed 2 repeated rows. Of the 98 rows left, 69 were good and 29 had no valid amount. Every row is accounted for: 100 rows in, 2 repeated, 69 good, 29 in the bad-rows file. One extra row stays in the output because its "abc" amount is not the same as its twin's blank amount, so they do not count as identical rows. The report shows 4 clean categories: food, shopping, transport and entertainment.
 
 ## What I would improve
 

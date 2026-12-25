@@ -7,6 +7,7 @@ def make_db(path):
     conn.execute("INSERT INTO expenses VALUES ('2026-11-10 00:00:00', 'A', 100.0, 'food')")
     conn.execute("INSERT INTO expenses VALUES ('2026-11-20 00:00:00', 'B', 50.0, 'food')")
     conn.execute("INSERT INTO expenses VALUES ('2026-11-20 00:00:00', 'C', 70.0, 'transport')")
+    conn.execute("INSERT INTO expenses VALUES ('2026-12-05 00:00:00', 'D', 30.0, 'food')")
     conn.commit()
     conn.close()
 

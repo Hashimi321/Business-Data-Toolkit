@@ -33,7 +33,32 @@ Rows with a bad amount are never counted in the totals, and they are never hidde
 
 You can import the cleaned rows into a SQLite database and analyze them using saved SQL scripts. See `sql/README.md` for details on the setup commands and the queries themselves.
 
+## Expense database tool (Version 3)
+
+`src/expense_db.py` is a command-line tool with two commands, `load` and `total`. It cleans expense data from a CSV file, saves the valid rows to a SQLite database, and queries spending totals by category and date range.
+
+Load a CSV into a database:
+
+```
+python -m src.expense_db load data/messy_sample.csv data/expenses.db
+```
+
+This prints `69 rows saved to data/expenses.db`.
+
+Get the total for one category between two dates:
+
+```
+python -m src.expense_db total data/expenses.db food 2026-11-15 2026-12-01
+```
+
+This prints `Total for food: 9402.0`, including expenses on the start date and excluding those on or after the end date.
+
+If you mistype a command or leave out any arguments, the program prints a usage guide and stops right away.
+
 ## Limitations
 
 - The parser exclusively supports CSV inputs containing four required fields: date, merchant, amount, and category.
 - You must type all three file names every time; there are no default names.
+- `load` replaces the existing `expenses` table on each run rather than appending new rows.
+- `load` stores only valid rows and drops records with bad amounts without logging them elsewhere.
+- Category queries are case-sensitive and must use the normalized lowercase names stored in the database (such as `food`).

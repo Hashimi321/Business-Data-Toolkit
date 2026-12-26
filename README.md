@@ -53,6 +53,8 @@ python -m src.expense_db total data/expenses.db food 2026-11-15 2026-12-01
 
 This prints `Total for food: 9402.0`, including expenses on the start date and excluding those on or after the end date.
 
+![Output of the database tool](docs/version3_output.png)
+
 If you mistype a command or leave out any arguments, the program prints a usage guide and stops right away.
 
 ## Limitations

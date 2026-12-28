@@ -4,3 +4,4 @@ __pycache__/
 data/report.csv
 data/bad_rows.csv 
 *.db
+ml/data/
